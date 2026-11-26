@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>የእውነተኛ ጓደኝነት ስጦታ ❤️</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+
+  <div id="canvas-container"></div>
+
+  <div class="top-banner">
+    <h1>የእውነተኛ ጓደኝነት ስጦታ ❤️</h1>
+    <p>በጣትህ አዙረውና ሰሌዳዎቹን ንካ ✨</p>
+  </div>
+
+  <div class="bottom-nav">
+    <button onclick="focusPanel('songs')">🎵 Our Songs</button>
+    <button onclick="focusPanel('memories')">📸 Memories</button>
+    <button onclick="focusPanel('message')">💌 Message</button>
+    <button onclick="resetCamera()">🔄 Reset</button>
+  </div>
+
+  <!-- 1. Music -->
+  <div id="songsModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('songsModal')">&times;</span>
+
+      <h2>🎵 Our Song</h2>
+
+      <p id="nowPlaying" style="color:#ff85a2; font-size:0.9rem; margin-bottom:10px;">
+        Samrawi ❤️
+      </p>
+
+      <audio id="audioPlayer" controls style="width:100%; margin-bottom:12px;">
+        <source id="audioSource" src="samrawi.mp3" type="audio/mpeg">
+      </audio>
+
+      <div class="song-list">
+        <button onclick="playSong('samrawi.mp3', 'Samrawi ❤️')">
+          ▶️ Samrawi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Photos -->
+  <div id="memoriesModal" class="modal">
+    <div class="modal-content">
+
+      <span class="close-btn" onclick="closeModal('memoriesModal')">&times;</span>
+
+      <h2>📸 Our Memories ❤️</h2>
+
+      <div class="photo-grid">
+  <img src="20240901_181255.jpg" alt="Friendship memory 1">
+  <img src="IMG_20230105_083303_741-1.jpg" alt="Friendship memory 2">
+  <img src="IMG_20230119_125746_353.jpg" alt="Friendship memory 3">
+  <img src="IMG_20230329_101758_293.jpg" alt="Friendship memory 4">
+  <img src="IMG_20240112_113651_078.jpg" alt="Friendship memory 5">
+  <img src="IMG_20240112_114734_169.jpg" alt="Friendship memory 6">
+  <img src="IMG20230104162508.jpg" alt="Friendship memory 7">
+  <img src="picter 1.jpg" alt="Friendship memory 8">
+  <img src="picter 2.jpg" alt="Friendship memory 9">
+</div>
+    </div>
+  </div>
+
+  <!-- 3. Friendship Message -->
+  <div id="messageModal" class="modal">
+    <div class="modal-content message-box">
+
+      <span class="close-btn" onclick="closeModal('messageModal')">&times;</span>
+
+      <h2>💌 የእውነተኛ ጓደኝነት መልእክት</h2>
+
+      <div class="letter-scroll">
+
+        <p>
+          ጓደኝነት ማለት እንዲው በጥሬ ትርጉሙ ስንመለከተው
+          አብሮ መብላት አብሮ መጠጣት አብሮ መዋል ወዘተ...
+          የሚሉ ትርጉሞችን እንሰጠዋለን።
+
+          ይህን ትርጉም ከተስማማንበት ደግሞ ጌታችንና
+          ሐዋርያት ጓደኛሞች ነበሩ ብንል ድፍረት
+          አይሆንብንም ምክንያቱም አሁን ከሰጠነው
+          ትርጉምም በተለየ መልኩ ስለሆነ ግንኙነታቸው
+          አብረውት ነበር የሚውሉት የሚበሉት
+          የሚጠጡት። ተአምራትን ሲያደርግ ድንቅን
+          ሲፈፅም ይመለከቱት ነበር።
+        </p>
+
+        <p>
+          የጴጥሮስን ጓደኝነት ለአብነት ብንመለከት
+          ቀዳሚነት ሁል ግዜ ከፊት መሆኑን ለጌታው
+          ለማሳየት የሚጥር የሚተጋ ከፊት መቅደምን
+          የሚፈልግ ፍቅሩን ለመግለጽ የሚቸኩል የዋህ
+          ጓደኛ ነው ማለት እንችላለን።
+
+          ጌታው ማን ትሉኛላቹ ሲል ከደቀመዛሙርቱ
+          ሁሉ ቀድሞ አንተ የህያው የእግዚአብሔር
+          ልጅ ነህ ብሎ የመለሰ፤ ጌታው እንደሚሰቀል
+          ሲናገር አይሁንብህ ያለ፤ አሳልፎ ስለመስጠት
+          ሲወራም ሁሉም ቢክድህ እኔ ግን አልክድህም
+          ያለ ወዳጅ ነበር ግን የመከራው ቀን ላይ
+          ቀድሞ የወደቀ የጓደኝነት ሚዛን የሳተ
+          ነገርን ያደረገ ጓደኛ ሆነ።
+        </p>
+
+        <p>
+          በሌላ በኩል ደግሞ እንደ ቅዱስ ዮሐንስ
+          ያለ ጓደኝነት አለ በተድላው በደስታው
+          ወራት አብሮ መሆን ብቻ ሳይሆን በመከራው
+          በችግሩ ወቅት አብሮ ከመከራው ከመስቀሉ
+          ስር መገኘት እንዳለብን የሚያሳይ
+          የሚያስገነዝብ አብረን በመገኘታችንም
+          ሽልማትን እንደምናገኝ የሚያመለክት
+          ጓደኝነት። ቅዱስ ዮሐንስ መስቀሉ ስር
+          በመገኘቱ መከራው ስር በመቆሙ እናትን
+          በሽልማት ተቀበለ።
+        </p>
+
+        <blockquote>
+          “ወዳጅ በዘመኑ ሁሉ ይወድዳል፤
+          ወንድምም ለመከራ ይወለዳል።”
+          <br>
+          ምሳሌ 17፥17
+        </blockquote><blockquote>
+          ለወንድሙ ሕይወቱን አሳልፎ የሚሰጥ ሰው፣
+          በሥራው ክርስቶስን ይኮርጃል።
+          እውነተኛ ወዳጅነት የሚለካው በንግግር
+          ሳይሆን፣ ባንተ ላይ የደረሰውን መከራ
+          ወዳጅህ በትከሻው ተሸክሞ ሲያወጣህ ነው።
+          ፍቅር ሲጠናከር፣ 'የእኔ' የሚባለው ነገር
+          ሁሉ ለወንድምህ አገልግሎት ይውላል።
+
+          <br><br>
+          ምንጭ፦ ቅዱስ ዮሐንስ አፈወርቅ፣
+          "በማቴዎስ ወንጌል ትርጓሜ ላይ የተሰጠ
+          ስብከት" (Homily 77 on Matthew).
+        </blockquote>
+
+        <p style="text-align:center; font-size:1.3rem;">
+          ❤️ እውነተኛ ጓደኝነት ❤️
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
